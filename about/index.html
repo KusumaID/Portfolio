@@ -1,41 +1,77 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tentang — Tools Teknik Informatika | danangkusuma.my.id</title>
-  <meta name="description" content="Tentang danangkusuma.my.id, kumpulan tools online gratis dan ringan untuk mahasiswa Teknik Informatika dan praktisi jaringan." />
-  <style>
-    :root { --bg:#f4f6f9; --card:#fff; --text:#182230; --muted:#526072; --accent:#1d4ed8; --border:#dfe5ee; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; padding:20px 16px 40px; }
-    .wrap { max-width:760px; margin:0 auto; }
-    nav { margin-bottom:18px; }
-    nav a { color:var(--accent); text-decoration:none; font-weight:600; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; }
-    h1 { font-size:1.6rem; margin-bottom:12px; }
-    h2 { font-size:1.12rem; margin:18px 0 6px; }
-    p { color:var(--muted); margin-bottom:10px; }
-    footer { text-align:center; font-size:0.88rem; color:var(--muted); margin-top:26px; border-top:1px solid var(--border); padding-top:16px; }
-    footer a { color:var(--muted); margin:0 8px; text-decoration:none; }
-    footer a:hover { color:var(--accent); }
-  </style>
+  <title>About — danangkusuma.my.id</title>
+  <meta name="description" content="Tentang Danang Widi Kusuma dan tujuan pembuatan kumpulan tools IT gratis di danangkusuma.my.id." />
+  <link rel="canonical" href="https://danangkusuma.my.id/about/" />
+  <script>
+    (function(){try{var t=localStorage.getItem('dk-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
 </head>
 <body>
-  <div class="wrap">
-    <nav><a href="/">&larr; Kembali ke Beranda Tools</a></nav>
-    <main class="card">
-      <h1>Tentang danangkusuma.my.id</h1>
-      <p><strong>danangkusuma.my.id</strong> adalah situs utilitas ringan yang menyediakan alat bantu belajar dan kerja harian untuk mahasiswa Teknik Informatika, Teknik Komputer dan Jaringan (TKJ), serta pengembang web.</p>
-      <h2>Prinsip Utama</h2>
-      <p>Semua kalkulator dan alat bantu di situs ini berjalan langsung di browser pengguna (sisi klien), sehingga cepat dibuka dari HP maupun laptop dan tidak mengirim data input Anda ke server.</p>
-      <h2>Dikembangkan Oleh</h2>
-      <p>Dikelola oleh Danang Widi Kusuma. Saran fitur, perbaikan bug, atau ide tool baru sangat terbuka melalui halaman Kontak.</p>
-    </main>
-    <footer>
-      <p><a href="/">Beranda</a> · <a href="/subnet">Subnet</a> · <a href="/contact">Kontak</a> · <a href="/privacy-policy">Kebijakan Privasi</a></p>
-      <p style="margin-top:6px;">&copy; 2026 danangkusuma.my.id</p>
-    </footer>
-  </div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">danangkusuma.my.id</a>
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#tools">Tools</a></li>
+          <li><a href="/about/" class="active">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <button id="themeToggle" class="theme-btn" type="button">Gelap</button>
+        <button id="menuToggle" class="menu-btn" type="button" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="page-head">
+        <p class="kicker">Tentang</p>
+        <h1>Tentang Situs &amp; Pembuat</h1>
+        <p>Ruang utilitas web sederhana yang dibangun untuk membantu pekerjaan teknis dan belajar sehari-hari.</p>
+      </section>
+
+      <section class="section">
+        <h2>Latar Belakang</h2>
+        <p>
+          <strong>danangkusuma.my.id</strong> dikelola oleh <strong>Danang Widi Kusuma</strong>, mahasiswa Teknik Informatika.
+          Situs ini dibuat sebagai tempat mengumpulkan alat bantu berbasis browser yang sering dibutuhkan saat
+          praktikum jaringan komputer, tugas pemrograman, maupun keperluan umum.
+        </p>
+        <p>
+          Fokus utamanya adalah kecepatan, tampilan bersih tanpa gangguan, serta perhitungan yang transparan —
+          sehingga pengguna tidak hanya mendapatkan hasil akhir, tetapi juga referensi singkat untuk memahami cara kerjanya.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>Fokus Pengembangan</h2>
+        <ul>
+          <li><strong>Jaringan Komputer:</strong> Kalkulator Subnet IPv4/CIDR dan alokasi VLSM.</li>
+          <li><strong>Dasar Informatika:</strong> Konversi bilangan biner, desimal, oktal, dan heksadesimal.</li>
+          <li><strong>Utilitas Developer:</strong> Pemformat dan validator JSON serta alat bantu teks lainnya.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> danangkusuma.my.id</p>
+      <nav class="footer-links" aria-label="Tautan Footer">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

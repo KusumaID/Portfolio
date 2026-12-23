@@ -1,51 +1,91 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kebijakan Privasi — danangkusuma.my.id</title>
-  <meta name="description" content="Kebijakan privasi situs danangkusuma.my.id mengenai penggunaan data lokal, cookie, dan layanan pihak ketiga." />
-  <style>
-    :root { --bg:#f4f6f9; --card:#fff; --text:#182230; --muted:#526072; --accent:#1d4ed8; --border:#dfe5ee; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; padding:20px 16px 40px; }
-    .wrap { max-width:760px; margin:0 auto; }
-    nav { margin-bottom:18px; }
-    nav a { color:var(--accent); text-decoration:none; font-weight:600; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; }
-    h1 { font-size:1.6rem; margin-bottom:8px; }
-    h2 { font-size:1.1rem; margin:18px 0 6px; }
-    p { color:var(--muted); margin-bottom:10px; }
-    .date { font-size:0.86rem; color:var(--muted); margin-bottom:16px; }
-    footer { text-align:center; font-size:0.88rem; color:var(--muted); margin-top:26px; border-top:1px solid var(--border); padding-top:16px; }
-    footer a { color:var(--muted); margin:0 8px; text-decoration:none; }
-    footer a:hover { color:var(--accent); }
-  </style>
+  <title>Privacy Policy — danangkusuma.my.id</title>
+  <meta name="description" content="Kebijakan privasi penggunaan tools web gratis di danangkusuma.my.id." />
+  <link rel="canonical" href="https://danangkusuma.my.id/privacy-policy/" />
+  <script>
+    (function(){try{var t=localStorage.getItem('dk-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
 </head>
 <body>
-  <div class="wrap">
-    <nav><a href="/">&larr; Kembali ke Beranda Tools</a></nav>
-    <main class="card">
-      <h1>Kebijakan Privasi</h1>
-      <p class="date">Terakhir diperbarui: 23 Desember 2026</p>
-      <p>Privasi pengunjung penting bagi kami. Dokumen ini menjelaskan bagaimana situs <strong>danangkusuma.my.id</strong> menangani informasi saat Anda menggunakan layanan kami.</p>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">danangkusuma.my.id</a>
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#tools">Tools</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <button id="themeToggle" class="theme-btn" type="button">Gelap</button>
+        <button id="menuToggle" class="menu-btn" type="button" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
 
-      <h2>1. Data Input pada Tools</h2>
-      <p>Semua proses perhitungan pada tools (seperti alamat IP, subnet, atau data teks yang Anda masukkan) dijalankan sepenuhnya secara lokal di browser Anda. Kami tidak menyimpan, merekam, atau mengirimkan data input tersebut ke server kami.</p>
+  <main>
+    <div class="container">
+      <section class="page-head">
+        <p class="kicker">Legal</p>
+        <h1>Kebijakan Privasi</h1>
+        <p>Terakhir diperbarui: 23 Desember 2026</p>
+      </section>
 
-      <h2>2. Log &amp; Layanan Jaringan</h2>
-      <p>Situs ini menggunakan layanan Cloudflare Pages untuk hosting dan keamanan jaringan. Seperti situs web pada umumnya, informasi teknis dasar (seperti alamat IP pengunjung, jenis browser, dan waktu akses) dapat diproses secara otomatis oleh penyedia infrastruktur untuk keamanan dan performa.</p>
+      <section class="section">
+        <h2>1. Pemrosesan Data Tool</h2>
+        <p>
+          Semua utilitas di <strong>danangkusuma.my.id</strong> (seperti kalkulator subnet dan alat bantu lainnya)
+          dijalankan secara lokal di browser perangkat Anda (<em>client-side</em>). Data yang Anda masukkan tidak dikirim
+          atau disimpan di server pengelola.
+        </p>
+      </section>
 
-      <h2>3. Cookie &amp; Iklan Pihak Ketiga</h2>
-      <p>Di masa mendatang, situs ini dapat menampilkan iklan dari mitra pihak ketiga seperti Google AdSense. Vendor pihak ketiga dapat menggunakan cookie untuk menayangkan iklan berdasarkan kunjungan sebelumnya. Anda dapat mengatur atau menonaktifkan penggunaan cookie melalui pengaturan browser Anda.</p>
+      <section class="section">
+        <h2>2. Penyimpanan Lokal (Local Storage)</h2>
+        <p>
+          Situs ini menggunakan <code>localStorage</code> pada browser semata-mata untuk mengingat preferensi tampilan
+          mode terang atau mode gelap yang Anda pilih.
+        </p>
+      </section>
 
-      <h2>4. Perubahan Kebijakan</h2>
-      <p>Kebijakan privasi ini dapat diperbarui sewaktu-waktu seiring penambahan fitur baru. Setiap perubahan akan ditampilkan di halaman ini.</p>
-    </main>
-    <footer>
-      <p><a href="/">Beranda</a> · <a href="/subnet">Subnet</a> · <a href="/about">Tentang</a> · <a href="/contact">Kontak</a></p>
-      <p style="margin-top:6px;">&copy; 2026 danangkusuma.my.id</p>
-    </footer>
-  </div>
+      <section class="section">
+        <h2>3. Layanan Pihak Ketiga &amp; Iklan</h2>
+        <p>
+          Situs ini dihosting menggunakan Cloudflare dan dapat menampilkan iklan pihak ketiga (seperti Google AdSense)
+          di kemudian hari untuk mendukung biaya operasional domain. Penyedia pihak ketiga dapat menggunakan cookie
+          untuk menayangkan iklan yang relevan sesuai kebijakan privasi masing-masing.
+        </p>
+        <p>
+          Anda dapat mengatur atau menonaktifkan cookie melalui pengaturan browser Anda kapan saja.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>4. Pertanyaan</h2>
+        <p>
+          Jika terdapat pertanyaan terkait kebijakan ini, silakan kunjungi halaman <a href="/contact/">Contact</a>.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> danangkusuma.my.id</p>
+      <nav class="footer-links" aria-label="Tautan Footer">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
 </body>
 </html>
