@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cara Menghitung Subnet Mask Kelas C (IPv4/CIDR) — danangkusuma.my.id</title>
+  <meta name="description" content="Panduan langkah demi langkah menghitung subnet mask kelas C, Network ID, Broadcast, dan jumlah host valid lengkap dengan contoh /24 hingga /30." />
+  <link rel="canonical" href="https://danangkusuma.my.id/blog/cara-hitung-subnet-mask-kelas-c/" />
+  <script>(function(){try{var t=localStorage.getItem('dk-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">danangkusuma.my.id</a>
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#tools">Tools</a></li>
+          <li><a href="/blog/" class="active">Blog</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Ganti tema">🌙</button>
+        <button id="menuToggle" class="menu-btn" type="button" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <article>
+        <section class="page-head">
+          <p class="kicker"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Jaringan</p>
+          <h1>Cara Menghitung Subnet Mask Kelas C (IPv4/CIDR) dengan Cepat</h1>
+          <p>Dipublikasikan 23 Desember 2026 &middot; Cocok untuk praktikum Jaringan Komputer dan persiapan ujian subnetting.</p>
+        </section>
+
+        <section class="panel" style="line-height:1.75;">
+          <p>Subnetting kelas C (prefix <code>/24</code> sampai <code>/30</code>) adalah materi paling dasar dalam jaringan IPv4 karena kita hanya perlu fokus pada <strong>oktet keempat</strong> (8 bit terakhir). Dengan satu angka kunci saja—yaitu <em>block size</em>—Anda bisa menentukan Network ID, Broadcast, dan rentang host valid dalam hitungan detik.</p>
+
+          <h2 style="margin-top:1.5rem;">1. Cari Block Size (Kelipatan Subnet)</h2>
+          <p>Rumus cepat untuk mencari ukuran blok di oktet keempat adalah <code>256 - nilai oktet keempat subnet mask</code>. Misalnya untuk <code>192.168.1.70/26</code>:</p>
+          <ul>
+            <li>Prefix <code>/26</code> berarti <code>255.255.255.192</code>.</li>
+            <li>Block size: <code>256 - 192 = 64</code>.</li>
+            <li>Kelipatan bloknya adalah: <code>0, 64, 128, 192</code>.</li>
+          </ul>
+
+          <h2 style="margin-top:1.5rem;">2. Tentukan Network ID, Broadcast, dan Host Valid</h2>
+          <p>Karena angka <code>70</code> berada di antara blok <code>64</code> dan <code>128</code>, maka:</p>
+          <ul>
+            <li><strong>Network ID:</strong> <code>192.168.1.64</code></li>
+            <li><strong>Broadcast:</strong> <code>192.168.1.127</code> (tepat sebelum blok berikutnya)</li>
+            <li><strong>Range Host Valid:</strong> <code>192.168.1.65</code> sampai <code>192.168.1.126</code></li>
+            <li><strong>Jumlah Host Valid:</strong> <code>64 - 2 = 62</code> host.</li>
+          </ul>
+
+          <h2 style="margin-top:1.5rem;">3. Tabel Referensi Cepat /24 – /30</h2>
+          <div style="overflow-x:auto;margin-top:0.75rem;">
+            <table style="width:100%;border-collapse:collapse;text-align:left;">
+              <thead>
+                <tr>
+                  <th style="padding:0.5rem;border-bottom:1px solid var(--border,#d8cfc0);">CIDR</th>
+                  <th style="padding:0.5rem;border-bottom:1px solid var(--border,#d8cfc0);">Subnet Mask</th>
+                  <th style="padding:0.5rem;border-bottom:1px solid var(--border,#d8cfc0);">Block Size</th>
+                  <th style="padding:0.5rem;border-bottom:1px solid var(--border,#d8cfc0);">Host Valid</th>
+                </tr>
+              </thead>
+              <tbody class="mono">
+                <tr><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">/24</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">255.255.255.0</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">256</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">254</td></tr>
+                <tr><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">/25</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">255.255.255.128</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">128</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">126</td></tr>
+                <tr><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">/26</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">255.255.255.192</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">64</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">62</td></tr>
+                <tr><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">/27</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">255.255.255.224</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">32</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">30</td></tr>
+                <tr><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">/28</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">255.255.255.240</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">16</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">14</td></tr>
+                <tr><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">/29</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">255.255.255.248</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">8</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">6</td></tr>
+                <tr><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">/30</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">255.255.255.252</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">4</td><td style="padding:0.45rem;border-bottom:1px solid var(--border,#d8cfc0);">2</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="actions-row" style="margin-top:1.5rem;">
+            <a class="btn btn-inline" href="/subnet/">Uji di Kalkulator Subnet</a>
+            <a class="btn btn-inline btn-outline" href="/vlsm/">Coba Kalkulator VLSM</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> danangkusuma.my.id</p>
+      <nav class="footer-links" aria-label="Tautan Footer">
+        <a href="/">Home</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

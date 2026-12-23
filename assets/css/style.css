@@ -519,3 +519,44 @@ code {
   .panel { padding: 16px; }
   .footer-inner { flex-direction: column; text-align: center; }
 }
+
+/* Classic warm ivory light mode & regal serif typography */
+:root[data-theme="light"] {
+  --bg: #f6f2ea;
+  --surface: #fcfaf5;
+  --text: #211f1a;
+  --muted: #5c5548;
+  --border: #d8cfc0;
+  --accent: #7a5c2e;
+}
+
+body[data-theme="light"],
+html[data-theme="light"] body {
+  background-color: #f6f2ea;
+  color: #211f1a;
+}
+
+h1, h2, h3, .brand {
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, Cambria, serif;
+  letter-spacing: -0.015em;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.theme-btn {
+  min-width: 2.35rem;
+  font-size: 1.05rem;
+  line-height: 1;
+  padding: 0.35rem 0.55rem;
+}
+
+html[data-theme="light"] .site-header,
+html[data-theme="light"] .panel,
+html[data-theme="light"] .tool-item,
+html[data-theme="light"] .note-box {
+  background-color: #fcfaf5;
+  border-color: #d8cfc0;
+}
