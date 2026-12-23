@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cara Konversi Bilangan Biner, Desimal, Oktal &amp; Heksadesimal Manual — FreeTools</title>
+  <meta name="description" content="Panduan cara menghitung konversi sistem bilangan (biner, desimal, oktal, heksadesimal) secara manual lengkap dengan contoh langkah demi langkah." />
+  <link rel="canonical" href="https://danangkusuma.my.id/blog/cara-konversi-bilangan-manual/" />
+  <script>(function(){try{var t=localStorage.getItem('dk-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">danangkusuma.my.id</a>
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#tools">Tools</a></li>
+          <li><a href="/blog/" class="active">Blog</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Ganti tema">🌙</button>
+        <button id="menuToggle" class="menu-btn" type="button" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <article>
+        <section class="page-head">
+          <p class="kicker"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Dasar TI</p>
+          <h1>Cara Konversi Bilangan Secara Manual (Biner, Desimal, Oktal, Heksadesimal)</h1>
+          <p>Dipublikasikan 23 Desember 2026 &middot; Panduan ringkas untuk ujian Sistem Digital dan Dasar Pemrograman.</p>
+        </section>
+
+        <section class="panel" style="line-height:1.75;">
+          <h2>1. Desimal ke Biner (Bagi 2 Berulang)</h2>
+          <p>Bagi angka desimal dengan <strong>2</strong> terus-menerus hingga hasil bagi bernilai <code>0</code>, lalu catat sisa baginya dari <strong>bawah ke atas</strong>. Contoh untuk angka <code>25</code>:</p>
+          <ul class="mono">
+            <li>25 / 2 = 12 sisa 1</li>
+            <li>12 / 2 = 6  sisa 0</li>
+            <li>6  / 2 = 3  sisa 0</li>
+            <li>3  / 2 = 1  sisa 1</li>
+            <li>1  / 2 = 0  sisa 1</li>
+          </ul>
+          <p>Dibaca dari bawah ke atas, <code>25</code> desimal = <code>11001</code> biner.</p>
+
+          <h2 style="margin-top:1.5rem;">2. Biner ke Desimal (Kali Pangkat 2)</h2>
+          <p>Kalikan setiap digit biner dari kanan ke kiri dengan pangkat 2 (<code>2^0, 2^1, 2^2, ...</code>), lalu jumlahkan. Untuk <code>11001</code>:</p>
+          <p class="mono">(1×16) + (1×8) + (0×4) + (0×2) + (1×1) = 16 + 8 + 1 = 25</p>
+
+          <h2 style="margin-top:1.5rem;">3. Biner ke Oktal &amp; Heksadesimal (Pengelompokan Bit)</h2>
+          <p>Cara tercepat tanpa lewat desimal adalah mengelompokkan bit dari kanan:</p>
+          <ul>
+            <li><strong>Oktal (basis 8):</strong> kelompokkan per <strong>3 bit</strong>. Contoh: <code>11001</code> → <code>011</code> (3) dan <code>001</code> (1) = <code>31</code> oktal.</li>
+            <li><strong>Heksadesimal (basis 16):</strong> kelompokkan per <strong>4 bit</strong>. Contoh: <code>11001</code> → <code>0001</code> (1) dan <code>1001</code> (9) = <code>19</code> heksadesimal. Nilai 10–15 ditulis <code>A–F</code>.</li>
+          </ul>
+
+          <div class="actions-row" style="margin-top:1.5rem;">
+            <a class="btn btn-inline" href="/konversi-bilangan/">Cek di Tool Konversi Bilangan</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> danangkusuma.my.id</p>
+      <nav class="footer-links" aria-label="Tautan Footer">
+        <a href="/">Home</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

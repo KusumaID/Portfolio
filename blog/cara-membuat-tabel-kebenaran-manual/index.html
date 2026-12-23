@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cara Membuat Tabel Kebenaran (Truth Table) Manual — FreeTools</title>
+  <meta name="description" content="Langkah manual menyusun tabel kebenaran logika informatika dan matematika diskrit: urutan prioritas operator AND, OR, NOT, dan XOR." />
+  <link rel="canonical" href="https://danangkusuma.my.id/blog/cara-membuat-tabel-kebenaran-manual/" />
+  <script>(function(){try{var t=localStorage.getItem('dk-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">danangkusuma.my.id</a>
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#tools">Tools</a></li>
+          <li><a href="/blog/" class="active">Blog</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Ganti tema">🌙</button>
+        <button id="menuToggle" class="menu-btn" type="button" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <article>
+        <section class="page-head">
+          <p class="kicker"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Logika TI</p>
+          <h1>Cara Membuat Tabel Kebenaran (Truth Table) Secara Manual</h1>
+          <p>Dipublikasikan 23 Desember 2026 &middot; Panduan Logika Informatika dan Matematika Diskrit.</p>
+        </section>
+
+        <section class="panel" style="line-height:1.75;">
+          <h2>1. Hitung Jumlah Baris</h2>
+          <p>Jumlah baris kombinasi selalu mengikuti rumus <code>2^n</code>, dengan <code>n</code> adalah jumlah variabel unik:</p>
+          <ul>
+            <li>2 variabel (A, B) → <code>2^2 = 4</code> baris.</li>
+            <li>3 variabel (A, B, C) → <code>2^3 = 8</code> baris.</li>
+            <li>4 variabel (A, B, C, D) → <code>2^4 = 16</code> baris.</li>
+          </ul>
+          <p>Agar tidak ada kombinasi yang terlewat, isi kolom paling kanan selang-seling <code>0, 1</code>, kolom sebelumnya <code>00, 11</code>, dan seterusnya menggandakan pola.</p>
+
+          <h2 style="margin-top:1.5rem;">2. Pahami Aturan Operator Dasar</h2>
+          <ul>
+            <li><strong>NOT (<code>!</code>):</strong> membalik nilai (<code>1</code> jadi <code>0</code>, <code>0</code> jadi <code>1</code>).</li>
+            <li><strong>AND (<code>&amp;&amp;</code>):</strong> bernilai <code>1</code> <em>hanya jika semua</em> input bernilai <code>1</code>.</li>
+            <li><strong>OR (<code>||</code>):</strong> bernilai <code>1</code> jika <em>minimal satu</em> input bernilai <code>1</code>.</li>
+            <li><strong>XOR (<code>^</code>):</strong> bernilai <code>1</code> jika kedua input <em>berbeda</em>.</li>
+          </ul>
+
+          <h2 style="margin-top:1.5rem;">3. Urutan Prioritas Pengerjaan</h2>
+          <p>Kerjakan ekspresi berurutan dari prioritas tertinggi ke terendah: <strong>Tanda kurung <code>( )</code> → NOT (<code>!</code>) → AND (<code>&amp;&amp;</code>) → OR (<code>||</code>)</strong>. Misalnya pada <code>(A &amp;&amp; B) || !C</code>, buat kolom bantu <code>A &amp;&amp; B</code> dan <code>!C</code> terlebih dahulu sebelum menggabungkan keduanya dengan <code>||</code>.</p>
+
+          <div class="actions-row" style="margin-top:1.5rem;">
+            <a class="btn btn-inline" href="/truth-table/">Uji di Generator Truth Table</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> danangkusuma.my.id</p>
+      <nav class="footer-links" aria-label="Tautan Footer">
+        <a href="/">Home</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
