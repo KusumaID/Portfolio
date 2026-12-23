@@ -3,11 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Danang Kusuma — Kumpulan Tools Teknik Informatika</title>
+  <title>Tools IT &amp; Jaringan Gratis Online — danangkusuma.my.id</title>
   <meta
     name="description"
-    content="Kumpulan tools online gratis dan ringan untuk mahasiswa Teknik Informatika: Kalkulator Subnet IPv4, VLSM, Konverter Bilangan, dan JSON Formatter."
+    content="Kumpulan tools gratis berbasis browser untuk mahasiswa Teknik Informatika &amp; TKJ: Kalkulator Subnet IPv4/CIDR, VLSM, Konversi Bilangan, dan JSON Formatter."
   />
+  <link rel="canonical" href="https://danangkusuma.my.id/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tools IT &amp; Jaringan Gratis Online — danangkusuma.my.id" />
+  <meta
+    property="og:description"
+    content="Hitung Subnet IPv4, CIDR, VLSM, konversi biner-desimal-heksadesimal, dan format JSON langsung di browser tanpa instalasi."
+  />
+  <meta property="og:url" content="https://danangkusuma.my.id/" />
   <style>
     :root {
       --bg: #f4f6f9;
@@ -16,6 +24,11 @@
       --muted: #526072;
       --accent: #1d4ed8;
       --border: #dfe5ee;
+      --soft: #eef3fd;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --soon-bg: #f1f5f9;
+      --soon-text: #475569;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -23,68 +36,115 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 24px 16px;
+      padding: 24px 16px 40px;
     }
-    .wrap {
-      max-width: 820px;
-      margin: 0 auto;
-    }
+    .wrap { max-width: 860px; margin: 0 auto; }
     header {
-      text-align: center;
-      padding: 36px 12px 28px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
     }
     header h1 {
-      font-size: 1.9rem;
+      font-size: 1.85rem;
+      line-height: 1.25;
       margin-bottom: 8px;
     }
     header p {
       color: var(--muted);
-      font-size: 1rem;
+      max-width: 660px;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin: 20px 0 36px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
     }
-    .card {
+    .tool-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    a.tool-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .tool-card.disabled {
+      opacity: 0.78;
+      cursor: default;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge.soon { background: var(--soon-bg); color: var(--soon-text); }
+    .tool-card h2 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .tool-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .cta {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .info-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 20px;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      margin-bottom: 20px;
     }
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
+    .info-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
     }
-    .card h2 {
-      font-size: 1.08rem;
-      margin-bottom: 6px;
-      color: var(--accent);
-    }
-    .card p {
-      font-size: 0.92rem;
+    .info-card p {
       color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 8px;
     }
-    .badge {
-      display: inline-block;
-      margin-top: 10px;
-      font-size: 0.78rem;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: #e8effd;
-      color: var(--accent);
-      font-weight: 600;
+    .info-card ul {
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
     }
+    .info-card li { margin-bottom: 4px; }
     footer {
       text-align: center;
       font-size: 0.88rem;
       color: var(--muted);
+      margin-top: 28px;
       border-top: 1px solid var(--border);
-      padding-top: 18px;
+      padding-top: 16px;
     }
     footer a {
       color: var(--muted);
@@ -97,43 +157,65 @@
 <body>
   <div class="wrap">
     <header>
-      <h1>Tools Teknik Informatika</h1>
-      <p>Alat hitung &amp; utilitas ringan berbasis browser — cepat, gratis, tanpa login.</p>
+      <div class="brand">danangkusuma.my.id</div>
+      <h1>Tools IT &amp; Jaringan Gratis</h1>
+      <p>Kumpulan alat bantu ringan untuk praktikum jaringan komputer, pemrograman, dan belajar sehari-hari. Semua perhitungan diproses langsung di browser tanpa menyimpan data Anda.</p>
     </header>
 
-    <main class="grid">
-      <a class="card" href="/subnet">
-        <h2>Kalkulator Subnet IPv4</h2>
-        <p>Hitung Network ID, Broadcast, Range Host, Wildcard Mask, dan tampilan biner.</p>
-        <span class="badge" style="background:#dcfce7;color:#15803d;">Aktif</span>
-      </a>
+    <main>
+      <section class="grid" aria-label="Daftar Tools">
+        <a class="tool-card" href="/subnet/">
+          <div class="card-top">
+            <span class="badge ok">Aktif</span>
+          </div>
+          <h2>Kalkulator Subnet IPv4 &amp; CIDR</h2>
+          <p>Hitung Network ID, Broadcast, Range Host, Subnet Mask, Wildcard Mask, kelas IP, dan tampilan biner 32-bit secara instan.</p>
+          <span class="cta">Buka Tool &rarr;</span>
+        </a>
 
-      <a class="card" href="/vlsm">
-        <h2>Kalkulator VLSM</h2>
-        <p>Pembagian subnet otomatis berdasarkan jumlah host tiap divisi.</p>
-        <span class="badge">Segera hadir</span>
-      </a>
+        <div class="tool-card disabled">
+          <div class="card-top">
+            <span class="badge soon">Segera</span>
+          </div>
+          <h2>Kalkulator VLSM</h2>
+          <p>Alokasi subnet variabel otomatis dari satu blok IP berdasarkan kebutuhan jumlah host tiap ruangan atau divisi.</p>
+        </div>
 
-      <a class="card" href="/konversi-bilangan">
-        <h2>Konverter Bilangan</h2>
-        <p>Biner, Desimal, Oktal, dan Heksadesimal lengkap dengan langkah konversi.</p>
-        <span class="badge">Segera hadir</span>
-      </a>
+        <div class="tool-card disabled">
+          <div class="card-top">
+            <span class="badge soon">Segera</span>
+          </div>
+          <h2>Konversi Bilangan</h2>
+          <p>Konversi cepat antara Biner, Desimal, Oktal, dan Heksadesimal lengkap dengan penjelasan langkah perhitungan.</p>
+        </div>
 
-      <a class="card" href="/json-formatter">
-        <h2>JSON Formatter</h2>
-        <p>Rapikan dan validasi JSON langsung di browser tanpa kirim data ke server.</p>
-        <span class="badge">Segera hadir</span>
-      </a>
+        <div class="tool-card disabled">
+          <div class="card-top">
+            <span class="badge soon">Segera</span>
+          </div>
+          <h2>JSON Formatter &amp; Validator</h2>
+          <p>Rapikan, minifikasi, dan cek error sintaks JSON langsung di browser untuk kebutuhan API dan debugging.</p>
+        </div>
+      </section>
+
+      <section class="info-card">
+        <h2>Kenapa Pakai Tools Ini?</h2>
+        <ul>
+          <li><strong>Cepat &amp; Ringan:</strong> Tidak perlu instal aplikasi atau login akun.</li>
+          <li><strong>Privasi Terjaga:</strong> Seluruh proses berjalan lokal di browser perangkat Anda (<em>client-side</em>).</li>
+          <li><strong>Ramah Layar HP:</strong> Nyaman dipakai saat praktikum di lab maupun belajar lewat ponsel.</li>
+        </ul>
+      </section>
     </main>
 
     <footer>
       <p>
-        <a href="/about">Tentang</a> ·
-        <a href="/contact">Kontak</a> ·
-        <a href="/privacy-policy">Kebijakan Privasi</a>
+        <a href="/">Beranda</a> ·
+        <a href="/about/">Tentang</a> ·
+        <a href="/contact/">Kontak</a> ·
+        <a href="/privacy-policy/">Kebijakan Privasi</a>
       </p>
-      <p style="margin-top: 6px;">&copy; 2026 danangkusuma.my.id</p>
+      <p style="margin-top:6px;">&copy; 2026 danangkusuma.my.id</p>
     </footer>
   </div>
 </body>
