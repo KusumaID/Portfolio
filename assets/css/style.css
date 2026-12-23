@@ -560,3 +560,15 @@ html[data-theme="light"] .note-box {
   background-color: #fcfaf5;
   border-color: #d8cfc0;
 }
+
+/* Clean up double border lines in Prinsip Situs Ini */
+.section .note-list {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 1.25rem;
+}
+
+.note-box {
+  border-top: none;
+  padding-top: 0.25rem;
+}
