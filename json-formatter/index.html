@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON Formatter &amp; Validator Online — danangkusuma.my.id</title>
+  <meta name="description" content="Format, rapikan (beautify), minifikasi, dan validasi sintaks JSON secara lokal di browser untuk kebutuhan debugging API." />
+  <link rel="canonical" href="https://danangkusuma.my.id/json-formatter/" />
+  <script>(function(){try{var t=localStorage.getItem('dk-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">danangkusuma.my.id</a>
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#tools" class="active">Tools</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <button id="themeToggle" class="theme-btn" type="button">Gelap</button>
+        <button id="menuToggle" class="menu-btn" type="button" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="page-head">
+        <p class="kicker"><a href="/">Home</a> / Developer / JSON Formatter</p>
+        <h1>JSON Formatter &amp; Validator</h1>
+        <p>Rapikan, minifikasi, dan periksa kesalahan sintaks JSON secara langsung di browser tanpa mengirim data API ke server.</p>
+      </section>
+
+      <section class="panel">
+        <div class="field">
+          <label for="jsonArea">Input / Output JSON</label>
+          <textarea id="jsonArea" class="mono" rows="12" style="width:100%;padding:0.75rem;border:1px solid var(--border,#cbd5e1);border-radius:8px;background:transparent;color:inherit;resize:vertical;">{"nama":"danangkusuma.my.id","tools":["Subnet","VLSM","Konversi Bilangan","JSON Formatter"],"clientSide":true}</textarea>
+        </div>
+        <div class="actions-row" style="margin-top: 1rem;">
+          <button id="formatBtn" class="btn btn-inline" type="button">Rapikan (2 Spasi)</button>
+          <button id="minifyBtn" class="btn btn-inline btn-outline" type="button">Minify</button>
+          <button id="copyBtn" class="btn btn-inline btn-outline" type="button">Salin</button>
+        </div>
+        <p id="jsonStatus" style="margin-top:0.75rem;font-size:0.95rem;"></p>
+      </section>
+
+      <section class="section">
+        <h2>Catatan Validasi JSON</h2>
+        <p>Standar JSON mewajibkan penggunaan tanda kutip ganda (<code>"</code>) pada nama properti dan nilai string, tidak mendukung koma di akhir elemen (<em>trailing comma</em>), serta tidak menerima komentar seperti <code>//</code>. Seluruh pemrosesan memakai <code>JSON.parse()</code> bawaan browser sehingga data tetap aman di perangkat Anda.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> danangkusuma.my.id</p>
+      <nav class="footer-links" aria-label="Tautan Footer">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+  <script>
+    (function () {
+      var area = document.getElementById('jsonArea');
+      var status = document.getElementById('jsonStatus');
+      function process(pretty) {
+        try {
+          var parsed = JSON.parse(area.value);
+          area.value = pretty ? JSON.stringify(parsed, null, 2) : JSON.stringify(parsed);
+          status.style.color = '#16a34a';
+          status.textContent = 'JSON valid (' + (pretty ? 'dirapikan' : 'diminifikasi') + ').';
+        } catch (err) {
+          status.style.color = '#ef4444';
+          status.textContent = 'Error sintaks: ' + err.message;
+        }
+      }
+      document.getElementById('formatBtn').addEventListener('click', function () { process(true); });
+      document.getElementById('minifyBtn').addEventListener('click', function () { process(false); });
+      document.getElementById('copyBtn').addEventListener('click', function () {
+        navigator.clipboard.writeText(area.value).then(function () {
+          status.style.color = 'inherit';
+          status.textContent = 'Disalin ke clipboard.';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

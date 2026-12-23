@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konversi Bilangan Biner, Desimal, Oktal, Heksadesimal — danangkusuma.my.id</title>
+  <meta name="description" content="Konverter sistem bilangan gratis untuk mahasiswa Teknik Informatika dan TKJ: konversi cepat antara Biner, Desimal, Oktal, dan Heksadesimal di browser." />
+  <link rel="canonical" href="https://danangkusuma.my.id/konversi-bilangan/" />
+  <script>(function(){try{var t=localStorage.getItem('dk-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">danangkusuma.my.id</a>
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#tools" class="active">Tools</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <button id="themeToggle" class="theme-btn" type="button">Gelap</button>
+        <button id="menuToggle" class="menu-btn" type="button" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="page-head">
+        <p class="kicker"><a href="/">Home</a> / Dasar TI / Konversi Bilangan</p>
+        <h1>Konversi Sistem Bilangan</h1>
+        <p>Ubah nilai secara instan antara Biner (basis 2), Desimal (basis 10), Oktal (basis 8), dan Heksadesimal (basis 16).</p>
+      </section>
+
+      <section class="panel">
+        <div class="form-row">
+          <div class="field">
+            <label for="decInput">Desimal (Basis 10)</label>
+            <input id="decInput" class="mono" type="text" value="192" placeholder="0-9" />
+          </div>
+          <div class="field">
+            <label for="binInput">Biner (Basis 2)</label>
+            <input id="binInput" class="mono" type="text" value="11000000" placeholder="0-1" />
+          </div>
+          <div class="field">
+            <label for="octInput">Oktal (Basis 8)</label>
+            <input id="octInput" class="mono" type="text" value="300" placeholder="0-7" />
+          </div>
+          <div class="field">
+            <label for="hexInput">Heksadesimal (Basis 16)</label>
+            <input id="hexInput" class="mono" type="text" value="C0" placeholder="0-9, A-F" />
+          </div>
+        </div>
+        <p id="convErr" style="color:#ef4444;margin-top:0.75rem;display:none;"></p>
+      </section>
+
+      <section class="section">
+        <h2>Ringkasan Basis Bilangan</h2>
+        <p><strong>Biner (basis 2)</strong> hanya menggunakan digit <code>0</code> dan <code>1</code> untuk merepresentasikan kondisi logika komputer. <strong>Oktal (basis 8)</strong> sering dipakai untuk izin file Linux (<code>chmod 755</code>), sedangkan <strong>Heksadesimal (basis 16)</strong> umum digunakan untuk alamat MAC, kode warna CSS, dan alamat memori.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> danangkusuma.my.id</p>
+      <nav class="footer-links" aria-label="Tautan Footer">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+  <script>
+    (function () {
+      var decEl = document.getElementById('decInput');
+      var binEl = document.getElementById('binInput');
+      var octEl = document.getElementById('octInput');
+      var hexEl = document.getElementById('hexInput');
+      var errEl = document.getElementById('convErr');
+      var regexes = { 10: /^[0-9]+$/, 2: /^[01]+$/, 8: /^[0-7]+$/, 16: /^[0-9a-fA-F]+$/ };
+
+      function updateFrom(base, raw, skipEl) {
+        errEl.style.display = 'none';
+        var val = raw.trim();
+        if (!val) {
+          [decEl, binEl, octEl, hexEl].forEach(function (el) { if (el !== skipEl) el.value = ''; });
+          return;
+        }
+        if (!regexes[base].test(val)) {
+          errEl.textContent = 'Karakter tidak valid untuk basis ' + base + '.';
+          errEl.style.display = 'block';
+          return;
+        }
+        var num = parseInt(val, base);
+        if (!Number.isSafeInteger(num)) {
+          errEl.textContent = 'Angka terlalu besar untuk diproses dengan presisi penuh.';
+          errEl.style.display = 'block';
+          return;
+        }
+        if (skipEl !== decEl) decEl.value = num.toString(10);
+        if (skipEl !== binEl) binEl.value = num.toString(2);
+        if (skipEl !== octEl) octEl.value = num.toString(8);
+        if (skipEl !== hexEl) hexEl.value = num.toString(16).toUpperCase();
+      }
+      decEl.addEventListener('input', function () { updateFrom(10, decEl.value, decEl); });
+      binEl.addEventListener('input', function () { updateFrom(2, binEl.value, binEl); });
+      octEl.addEventListener('input', function () { updateFrom(8, octEl.value, octEl); });
+      hexEl.addEventListener('input', function () { updateFrom(16, hexEl.value, hexEl); });
+    })();
+  </script>
+</body>
+</html>
