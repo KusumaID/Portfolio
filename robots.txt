@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://danangkusuma.my.id/sitemap.xml
