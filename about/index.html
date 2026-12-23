@@ -3,12 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About — danangkusuma.my.id</title>
-  <meta name="description" content="Tentang Danang Widi Kusuma dan tujuan pembuatan kumpulan tools IT gratis di danangkusuma.my.id." />
+  <title>About — FreeTools</title>
+  <meta name="description" content="Tentang FreeTools (danangkusuma.my.id): utilitas web ringan berbasis browser untuk mahasiswa Teknik Informatika, TKJ, dan umum." />
   <link rel="canonical" href="https://danangkusuma.my.id/about/" />
-  <script>
-    (function(){try{var t=localStorage.getItem('dk-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
-  </script>
+  <script>(function(){try{var t=localStorage.getItem('dk-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="/assets/css/style.css" />
 </head>
 <body>
@@ -19,10 +17,11 @@
         <ul class="nav-links" id="navLinks">
           <li><a href="/">Home</a></li>
           <li><a href="/#tools">Tools</a></li>
+          <li><a href="/blog/">Blog</a></li>
           <li><a href="/about/" class="active">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
-        <button id="themeToggle" class="theme-btn" type="button">Gelap</button>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Ganti tema">🌙</button>
         <button id="menuToggle" class="menu-btn" type="button" aria-expanded="false">Menu</button>
       </div>
     </div>
@@ -31,31 +30,18 @@
   <main>
     <div class="container">
       <section class="page-head">
-        <p class="kicker">Tentang</p>
-        <h1>Tentang Situs &amp; Pembuat</h1>
-        <p>Ruang utilitas web sederhana yang dibangun untuk membantu pekerjaan teknis dan belajar sehari-hari.</p>
+        <p class="kicker"><a href="/">Home</a> / About</p>
+        <h1>Tentang Situs Ini</h1>
+        <p><strong>FreeTools</strong> di <code>danangkusuma.my.id</code> adalah kumpulan utilitas web gratis yang berjalan sepenuhnya lokal di browser (<em>client-side</em>) untuk kebutuhan belajar jaringan komputer, logika informatika, dan produktivitas developer.</p>
       </section>
 
-      <section class="section">
-        <h2>Latar Belakang</h2>
-        <p>
-          <strong>danangkusuma.my.id</strong> dikelola oleh <strong>Danang Widi Kusuma</strong>, mahasiswa Teknik Informatika.
-          Situs ini dibuat sebagai tempat mengumpulkan alat bantu berbasis browser yang sering dibutuhkan saat
-          praktikum jaringan komputer, tugas pemrograman, maupun keperluan umum.
+      <section class="panel" style="line-height:1.75;">
+        <h2>Pengembang</h2>
+        <p>Dikelola oleh <strong>Danang Widi Kusuma</strong> (Semarang, Jawa Tengah). Seluruh proyek dan pembaruan kode dapat dilihat melalui GitHub resmi:</p>
+        <p style="margin-top:0.75rem;">
+          <strong>GitHub:</strong> <a href="https://github.com/Danangkusuma" target="_blank" rel="noopener noreferrer">https://github.com/Danangkusuma</a><br />
+          <strong>Email:</strong> <a href="mailto:danangkusuma219@gmail.com">danangkusuma219@gmail.com</a>
         </p>
-        <p>
-          Fokus utamanya adalah kecepatan, tampilan bersih tanpa gangguan, serta perhitungan yang transparan —
-          sehingga pengguna tidak hanya mendapatkan hasil akhir, tetapi juga referensi singkat untuk memahami cara kerjanya.
-        </p>
-      </section>
-
-      <section class="section">
-        <h2>Fokus Pengembangan</h2>
-        <ul>
-          <li><strong>Jaringan Komputer:</strong> Kalkulator Subnet IPv4/CIDR dan alokasi VLSM.</li>
-          <li><strong>Dasar Informatika:</strong> Konversi bilangan biner, desimal, oktal, dan heksadesimal.</li>
-          <li><strong>Utilitas Developer:</strong> Pemformat dan validator JSON serta alat bantu teks lainnya.</li>
-        </ul>
       </section>
     </div>
   </main>
@@ -65,6 +51,7 @@
       <p>&copy; <span id="year">2026</span> danangkusuma.my.id</p>
       <nav class="footer-links" aria-label="Tautan Footer">
         <a href="/">Home</a>
+        <a href="/blog/">Blog</a>
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
         <a href="/privacy-policy/">Privacy Policy</a>
