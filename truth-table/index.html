@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Tabel Kebenaran (Truth Table) — danangkusuma.my.id</title>
+  <meta name="description" content="Generator tabel kebenaran logika informatika dan matematika diskrit gratis: dukung operator AND, OR, NOT, XOR, hingga 4 variabel (A, B, C, D)." />
+  <link rel="canonical" href="https://danangkusuma.my.id/truth-table/" />
+  <script>(function(){try{var t=localStorage.getItem('dk-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">danangkusuma.my.id</a>
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#tools" class="active">Tools</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <button id="themeToggle" class="theme-btn" type="button">Gelap</button>
+        <button id="menuToggle" class="menu-btn" type="button" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="page-head">
+        <p class="kicker"><a href="/">Home</a> / Dasar TI / Truth Table</p>
+        <h1>Generator Tabel Kebenaran</h1>
+        <p>Buat tabel kebenaran otomatis untuk ekspresi logika Boolean (variabel <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>).</p>
+      </section>
+
+      <section class="panel">
+        <div class="form-row">
+          <div class="field" style="flex:2;min-width:240px;">
+            <label for="exprInput">Ekspresi Logika (gunakan &amp;&amp;, ||, !, ^)</label>
+            <input id="exprInput" class="mono" type="text" value="(A && B) || !C" placeholder="Contoh: (A && B) || !C" />
+          </div>
+          <div class="field" style="align-self:flex-end;">
+            <button id="genBtn" class="btn btn-inline" type="button">Buat Tabel</button>
+          </div>
+        </div>
+        <p id="ttErr" style="color:#ef4444;margin-top:0.65rem;display:none;"></p>
+        <div style="overflow-x:auto;margin-top:1.25rem;">
+          <table id="ttTable" style="width:100%;border-collapse:collapse;text-align:center;">
+            <thead id="ttHead"></thead>
+            <tbody id="ttBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Sintaks Operator</h2>
+        <p>Gunakan <code>&amp;&amp;</code> untuk <strong>AND</strong>, <code>||</code> untuk <strong>OR</strong>, <code>!</code> untuk <strong>NOT</strong>, <code>^</code> untuk <strong>XOR</strong>, dan tanda kurung <code>( )</code> untuk prioritas operasi. Variabel yang dikenali maksimal empat huruf kapital: <code>A</code>, <code>B</code>, <code>C</code>, dan <code>D</code>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> danangkusuma.my.id</p>
+      <nav class="footer-links" aria-label="Tautan Footer">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+  <script>
+    (function () {
+      var input = document.getElementById('exprInput');
+      var errEl = document.getElementById('ttErr');
+      var thead = document.getElementById('ttHead');
+      var tbody = document.getElementById('ttBody');
+
+      function generate() {
+        errEl.style.display = 'none';
+        thead.innerHTML = '';
+        tbody.innerHTML = '';
+        var raw = input.value.trim();
+        if (!raw || !/^[ABCD&|!^()\s]+$/.test(raw)) {
+          errEl.textContent = 'Gunakan hanya variabel A-D dan operator &&, ||, !, ^, serta tanda kurung.';
+          errEl.style.display = 'block';
+          return;
+        }
+        var vars = ['A', 'B', 'C', 'D'].filter(function (v) { return raw.indexOf(v) !== -1; });
+        if (vars.length === 0) {
+          errEl.textContent = 'Masukkan minimal satu variabel (A, B, C, atau D).';
+          errEl.style.display = 'block';
+          return;
+        }
+        var fn;
+        try {
+          fn = new Function('A', 'B', 'C', 'D', 'return Boolean(' + raw + ') ? 1 : 0;');
+          fn(0, 0, 0, 0);
+        } catch (e) {
+          errEl.textContent = 'Ekspresi tidak valid: ' + e.message;
+          errEl.style.display = 'block';
+          return;
+        }
+        thead.innerHTML = '<tr>' + vars.map(function (v) {
+          return '<th style="padding:0.5rem;border-bottom:1px solid var(--border,#cbd5e1);">' + v + '</th>';
+        }).join('') + '<th style="padding:0.5rem;border-bottom:1px solid var(--border,#cbd5e1);">Hasil</th></tr>';
+
+        var rows = Math.pow(2, vars.length);
+        var html = '';
+        for (var i = 0; i < rows; i++) {
+          var vals = { A: 0, B: 0, C: 0, D: 0 };
+          var cells = '';
+          for (var j = 0; j < vars.length; j++) {
+            var bit = (i >> (vars.length - 1 - j)) & 1;
+            vals[vars[j]] = bit;
+            cells += '<td class="mono" style="padding:0.45rem;border-bottom:1px solid var(--border,#cbd5e1);">' + bit + '</td>';
+          }
+          var res = fn(vals.A, vals.B, vals.C, vals.D);
+          html += '<tr>' + cells + '<td class="mono" style="padding:0.45rem;border-bottom:1px solid var(--border,#cbd5e1);font-weight:600;">' + res + '</td></tr>';
+        }
+        tbody.innerHTML = html;
+      }
+      document.getElementById('genBtn').addEventListener('click', generate);
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') generate(); });
+      generate();
+    })();
+  </script>
+</body>
+</html>

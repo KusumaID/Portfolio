@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chmod Calculator (Linux Permission) Online — danangkusuma.my.id</title>
+  <meta name="description" content="Kalkulator izin file Linux (chmod) gratis: ubah centang Read/Write/Execute menjadi format oktal (755, 644) dan simbolik (rwxr-xr-x) secara instan di browser." />
+  <link rel="canonical" href="https://danangkusuma.my.id/chmod-calculator/" />
+  <script>(function(){try{var t=localStorage.getItem('dk-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">danangkusuma.my.id</a>
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#tools" class="active">Tools</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <button id="themeToggle" class="theme-btn" type="button">Gelap</button>
+        <button id="menuToggle" class="menu-btn" type="button" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="page-head">
+        <p class="kicker"><a href="/">Home</a> / Sistem &amp; Jaringan / Chmod Calculator</p>
+        <h1>Chmod Calculator (Linux Permission)</h1>
+        <p>Hitung izin akses file atau direktori Linux dalam format oktal dan simbolik langsung di browser.</p>
+      </section>
+
+      <section class="panel">
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;text-align:center;">
+            <thead>
+              <tr>
+                <th style="padding:0.6rem;border-bottom:1px solid var(--border,#cbd5e1);text-align:left;">Akses</th>
+                <th style="padding:0.6rem;border-bottom:1px solid var(--border,#cbd5e1);">Owner (u)</th>
+                <th style="padding:0.6rem;border-bottom:1px solid var(--border,#cbd5e1);">Group (g)</th>
+                <th style="padding:0.6rem;border-bottom:1px solid var(--border,#cbd5e1);">Others (o)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:0.6rem;border-bottom:1px solid var(--border,#cbd5e1);text-align:left;">Read (4)</td>
+                <td style="padding:0.6rem;border-bottom:1px solid var(--border,#cbd5e1);"><input type="checkbox" id="u_r" checked /></td>
+                <td style="padding:0.6rem;border-bottom:1px solid var(--border,#cbd5e1);"><input type="checkbox" id="g_r" checked /></td>
+                <td style="padding:0.6rem;border-bottom:1px solid var(--border,#cbd5e1);"><input type="checkbox" id="o_r" checked /></td>
+              </tr>
+              <tr>
+                <td style="padding:0.6rem;border-bottom:1px solid var(--border,#cbd5e1);text-align:left;">Write (2)</td>
+                <td style="padding:0.6rem;border-bottom:1px solid var(--border,#cbd5e1);"><input type="checkbox" id="u_w" checked /></td>
+                <td style="padding:0.6rem;border-bottom:1px solid var(--border,#cbd5e1);"><input type="checkbox" id="g_w" /></td>
+                <td style="padding:0.6rem;border-bottom:1px solid var(--border,#cbd5e1);"><input type="checkbox" id="o_w" /></td>
+              </tr>
+              <tr>
+                <td style="padding:0.6rem;border-bottom:1px solid var(--border,#cbd5e1);text-align:left;">Execute (1)</td>
+                <td style="padding:0.6rem;border-bottom:1px solid var(--border,#cbd5e1);"><input type="checkbox" id="u_x" checked /></td>
+                <td style="padding:0.6rem;border-bottom:1px solid var(--border,#cbd5e1);"><input type="checkbox" id="g_x" checked /></td>
+                <td style="padding:0.6rem;border-bottom:1px solid var(--border,#cbd5e1);"><input type="checkbox" id="o_x" checked /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="form-row" style="margin-top:1.25rem;">
+          <div class="field">
+            <label for="octalOut">Nilai Oktal</label>
+            <input id="octalOut" class="mono" type="text" value="755" maxlength="3" />
+          </div>
+          <div class="field">
+            <label for="symOut">Notasi Simbolik</label>
+            <input id="symOut" class="mono" type="text" value="rwxr-xr-x" readonly />
+          </div>
+          <div class="field" style="flex:1.5;min-width:220px;">
+            <label for="cmdOut">Contoh Perintah</label>
+            <input id="cmdOut" class="mono" type="text" value="chmod 755 nama_file" readonly />
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Referensi Cepat Chmod</h2>
+        <p>Setiap digit mewakili jumlah nilai akses: <strong>Read = 4</strong>, <strong>Write = 2</strong>, dan <strong>Execute = 1</strong>. Kombinasi umum: <code>755</code> untuk direktori dan skrip yang dapat dieksekusi, <code>644</code> untuk file konfigurasi atau HTML biasa, dan <code>600</code> untuk kunci SSH privat.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> danangkusuma.my.id</p>
+      <nav class="footer-links" aria-label="Tautan Footer">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+  <script>
+    (function () {
+      var groups = ['u', 'g', 'o'];
+      var perms = [{ k: 'r', v: 4, s: 'r' }, { k: 'w', v: 2, s: 'w' }, { k: 'x', v: 1, s: 'x' }];
+      var octalEl = document.getElementById('octalOut');
+      var symEl = document.getElementById('symOut');
+      var cmdEl = document.getElementById('cmdOut');
+
+      function fromChecks() {
+        var oct = '', sym = '';
+        groups.forEach(function (g) {
+          var sum = 0;
+          perms.forEach(function (p) {
+            var checked = document.getElementById(g + '_' + p.k).checked;
+            if (checked) { sum += p.v; sym += p.s; } else { sym += '-'; }
+          });
+          oct += sum;
+        });
+        octalEl.value = oct;
+        symEl.value = sym;
+        cmdEl.value = 'chmod ' + oct + ' nama_file';
+      }
+
+      function fromOctal() {
+        var val = octalEl.value.trim();
+        if (!/^[0-7]{3}$/.test(val)) return;
+        groups.forEach(function (g, i) {
+          var n = parseInt(val[i], 10);
+          document.getElementById(g + '_r').checked = Boolean(n & 4);
+          document.getElementById(g + '_w').checked = Boolean(n & 2);
+          document.getElementById(g + '_x').checked = Boolean(n & 1);
+        });
+        fromChecks();
+      }
+
+      groups.forEach(function (g) {
+        perms.forEach(function (p) {
+          document.getElementById(g + '_' + p.k).addEventListener('change', fromChecks);
+        });
+      });
+      octalEl.addEventListener('input', fromOctal);
+      fromChecks();
+    })();
+  </script>
+</body>
+</html>

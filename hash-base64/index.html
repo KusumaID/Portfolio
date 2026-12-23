@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hash Generator &amp; Base64 Encoder/Decoder — danangkusuma.my.id</title>
+  <meta name="description" content="Encode/decode Base64, URL encoding, dan generate hash SHA-1 / SHA-256 / SHA-512 secara lokal di browser menggunakan Web Crypto API." />
+  <link rel="canonical" href="https://danangkusuma.my.id/hash-base64/" />
+  <script>(function(){try{var t=localStorage.getItem('dk-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">danangkusuma.my.id</a>
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#tools" class="active">Tools</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <button id="themeToggle" class="theme-btn" type="button">Gelap</button>
+        <button id="menuToggle" class="menu-btn" type="button" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="page-head">
+        <p class="kicker"><a href="/">Home</a> / Developer &amp; Keamanan / Hash &amp; Base64</p>
+        <h1>Hash Generator &amp; Base64 Encoder</h1>
+        <p>Buat hash SHA-1/SHA-256/SHA-512 serta lakukan encode/decode Base64 dan URL secara lokal dengan Web Crypto API.</p>
+      </section>
+
+      <section class="panel">
+        <div class="field">
+          <label for="plainInput">Teks Input</label>
+          <textarea id="plainInput" class="mono" rows="4" style="width:100%;padding:0.75rem;border:1px solid var(--border,#cbd5e1);border-radius:8px;background:transparent;color:inherit;resize:vertical;">Teknik Informatika</textarea>
+        </div>
+        <div class="actions-row" style="margin-top:1rem;flex-wrap:wrap;gap:0.5rem;">
+          <button id="b64EncBtn" class="btn btn-inline" type="button">Base64 Encode</button>
+          <button id="b64DecBtn" class="btn btn-inline btn-outline" type="button">Base64 Decode</button>
+          <button id="urlEncBtn" class="btn btn-inline btn-outline" type="button">URL Encode</button>
+          <button id="urlDecBtn" class="btn btn-inline btn-outline" type="button">URL Decode</button>
+        </div>
+        <p id="encStatus" style="margin-top:0.65rem;font-size:0.95rem;"></p>
+
+        <div style="margin-top:1.25rem;display:grid;gap:0.75rem;">
+          <div class="field">
+            <label for="outB64">Base64 / Hasil Transformasi</label>
+            <input id="outB64" class="mono" type="text" readonly />
+          </div>
+          <div class="field">
+            <label for="outSha1">SHA-1</label>
+            <input id="outSha1" class="mono" type="text" readonly />
+          </div>
+          <div class="field">
+            <label for="outSha256">SHA-256</label>
+            <input id="outSha256" class="mono" type="text" readonly />
+          </div>
+          <div class="field">
+            <label for="outSha512">SHA-512</label>
+            <input id="outSha512" class="mono" type="text" readonly />
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Catatan Keamanan</h2>
+        <p>Semua proses hashing menggunakan <code>crypto.subtle.digest()</code> bawaan browser sehingga teks sensitif tidak pernah dikirim ke server. Perlu dibedakan bahwa <strong>Base64 adalah encoding</strong> (bisa dikembalikan ke teks asli), sedangkan <strong>SHA-256 adalah hashing satu arah</strong> untuk verifikasi integritas data.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> danangkusuma.my.id</p>
+      <nav class="footer-links" aria-label="Tautan Footer">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+  <script>
+    (function () {
+      var input = document.getElementById('plainInput');
+      var outB64 = document.getElementById('outB64');
+      var outSha1 = document.getElementById('outSha1');
+      var outSha256 = document.getElementById('outSha256');
+      var outSha512 = document.getElementById('outSha512');
+      var status = document.getElementById('encStatus');
+
+      function toHex(buf) {
+        return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+      }
+      async function updateHashes() {
+        var enc = new TextEncoder().encode(input.value);
+        var algos = [['SHA-1', outSha1], ['SHA-256', outSha256], ['SHA-512', outSha512]];
+        for (var i = 0; i < algos.length; i++) {
+          var digest = await crypto.subtle.digest(algos[i][0], enc);
+          algos[i][1].value = toHex(digest);
+        }
+      }
+      function b64Encode(str) {
+        var bytes = new TextEncoder().encode(str);
+        var bin = '';
+        bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+        return btoa(bin);
+      }
+      function b64Decode(str) {
+        var bin = atob(str.trim());
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      document.getElementById('b64EncBtn').addEventListener('click', function () {
+        outB64.value = b64Encode(input.value);
+        status.style.color = '#16a34a';
+        status.textContent = 'Base64 encode selesai.';
+      });
+      document.getElementById('b64DecBtn').addEventListener('click', function () {
+        try {
+          outB64.value = b64Decode(input.value);
+          status.style.color = '#16a34a';
+          status.textContent = 'Base64 decode selesai.';
+        } catch (e) {
+          status.style.color = '#ef4444';
+          status.textContent = 'Input bukan Base64 yang valid.';
+        }
+      });
+      document.getElementById('urlEncBtn').addEventListener('click', function () {
+        outB64.value = encodeURIComponent(input.value);
+        status.style.color = '#16a34a';
+        status.textContent = 'URL encode selesai.';
+      });
+      document.getElementById('urlDecBtn').addEventListener('click', function () {
+        try {
+          outB64.value = decodeURIComponent(input.value);
+          status.style.color = '#16a34a';
+          status.textContent = 'URL decode selesai.';
+        } catch (e) {
+          status.style.color = '#ef4444';
+          status.textContent = 'Input bukan URL encoding yang valid.';
+        }
+      });
+
+      input.addEventListener('input', updateHashes);
+      outB64.value = b64Encode(input.value);
+      updateHashes();
+    })();
+  </script>
+</body>
+</html>
